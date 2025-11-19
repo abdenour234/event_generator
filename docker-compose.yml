@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  event1-stream-server:
+    build:
+      context: ./Event_1
+    container_name: event1-stream-server
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+    networks:
+      - events-net
+    restart: unless-stopped
+
+  event2-stream-server:
+    build:
+      context: ./Event_2
+    container_name: event2-stream-server
+    ports:
+      - "8081:8081"
+    environment:
+      PORT: 8081
+      HOST: 0.0.0.0
+    networks:
+      - events-net
+    restart: unless-stopped
+
+networks:
+  events-net:
+    driver: bridge
